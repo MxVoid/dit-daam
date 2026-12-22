@@ -2,13 +2,12 @@
 
 dit-daam shows where **Krea 2** and **MOSS-Image** pay attention to each word in a prompt.
 It records attention while the model generates an image.
-You can look up other words later without running the model again.
 
 ![A corgi on a bench and eight heatmaps for words in the prompt](assets/krea2_corgi_sheet.jpg)
 
 In this Krea 2 example, `red` and `hat` both light up the hat.
 The map for `ball` picks out the tennis ball in the grass.
-Each panel has its own color scale. Yellow marks the strongest attention within that panel.
+Each panel uses its own scale, with yellow marking the strongest attention.
 
 ## Quick start with ComfyUI
 
@@ -31,10 +30,10 @@ Copy `dist/ComfyUI-dit-daam` into `ComfyUI/custom_nodes/` and restart ComfyUI.
 4. Connect `sheet` to **Preview Image** and run the workflow.
 
 By default, the sheet shows up to eight words.
-To look up words later, enable `save_maps` before running.
-This saves a copy of the image and full prompt in the ComfyUI output folder.
-Anyone who can browse those files can read both.
-Then choose the saved `.ditdaam.npz` file in **Attention Heatmap from File** and enter the word in `words`.
+
+To look up other words without generating the image again, enable `save_maps` before running.
+In **Attention Heatmap from File**, select the saved `.ditdaam.npz` file and fill in `words`.
+Anyone who can access the file in the ComfyUI output folder can see the image and full prompt.
 
 ## Guides
 
@@ -47,7 +46,6 @@ Then choose the saved `.ditdaam.npz` file in **Attention Heatmap from File** and
 dit-daam adapts [DAAM](https://github.com/castorini/daam) to diffusion transformers.
 It measures how much attention each image patch gives to the tokens in a word.
 A map alone can’t tell you how removing that word would change the image.
-For example, a LoRA can change the subject even when its trigger word highlights the background.
 
 See the [method and citation](docs/method.md) and [evaluation results](experiments/README.md).
 
